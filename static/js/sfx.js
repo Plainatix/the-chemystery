@@ -4,6 +4,31 @@
   let ctx = null;
   let muted = false;
   let lastTypeAt = 0;
+  let bgm = null;
+  let bgmStarted = false;
+
+  function getBgm() {
+    if (!bgm && typeof Audio !== 'undefined') {
+      bgm = new Audio('/static/audio/bgm.mp3');
+      bgm.loop = true;
+      bgm.volume = 0.22;
+      bgm.preload = 'auto';
+    }
+    return bgm;
+  }
+
+  function startBgmIfAllowed() {
+    if (muted) return;
+    const a = getBgm();
+    if (!a) return;
+    if (!bgmStarted || a.paused) {
+      a.play().then(() => { bgmStarted = true; }).catch(() => {});
+    }
+  }
+
+  ['pointerdown', 'keydown'].forEach((evt) => {
+    window.addEventListener(evt, startBgmIfAllowed, { passive: true });
+  });
 
   try {
     muted = localStorage.getItem(MUTE_KEY) === '1';
@@ -64,8 +89,12 @@
         localStorage.setItem(MUTE_KEY, muted ? '1' : '0');
       } catch (e) {}
       syncButtons();
-      if (!muted) {
+      const a = getBgm();
+      if (muted) {
+        if (a) a.pause();
+      } else {
         tone(523.25, 0.08, 'triangle', 0.05);
+        startBgmIfAllowed();
       }
       return muted;
     },
