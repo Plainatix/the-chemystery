@@ -3,12 +3,18 @@
   "name": "THE CHEMYSTERY — Investigasi Kimia Forensik",
   "short_name": "THE CHEMYSTERY",
   "description": "Game edukasi investigasi kimia forensik SMA dengan 3 kasus misteri, laboratorium virtual, pusat materi, dan papan peringkat kelas.",
+  "lang": "id",
+  "dir": "ltr",
   "start_url": "/index.html",
   "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "fullscreen"],
   "orientation": "landscape",
   "background_color": "#090e18",
   "theme_color": "#090e18",
+  "categories": ["education", "games"],
+  "prefer_related_applications": false,
+  "related_applications": [],
   "icons": [
     {
       "src": "/static/images/logo.png",
