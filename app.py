@@ -148,6 +148,11 @@ def service_worker():
     return send_from_directory(app.root_path, "sw.js", mimetype="application/javascript")
 
 
+@app.get("/audio/<path:filename>")
+def serve_audio(filename):
+    return send_from_directory(os.path.join(app.root_path, "audio"), filename)
+
+
 @app.get("/api/health")
 def api_health():
     client = db.get_client()

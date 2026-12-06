@@ -6,13 +6,39 @@
   let lastTypeAt = 0;
   let bgm = null;
   let bgmStarted = false;
+  let bgmFallbackTimer = null;
+  let bgmFallbackStep = 0;
+
+  function playAmbientStep() {
+    if (muted) return;
+    const notes = [220.0, 261.63, 329.63, 392.0, 329.63, 293.66, 261.63, 246.94];
+    const freq = notes[bgmFallbackStep % notes.length];
+    bgmFallbackStep += 1;
+    tone(freq, 1.35, 'sine', 0.018);
+  }
+
+  function startAmbientFallback() {
+    if (bgmFallbackTimer || muted) return;
+    playAmbientStep();
+    bgmFallbackTimer = setInterval(playAmbientStep, 1450);
+  }
+
+  function stopAmbientFallback() {
+    if (bgmFallbackTimer) {
+      clearInterval(bgmFallbackTimer);
+      bgmFallbackTimer = null;
+    }
+  }
 
   function getBgm() {
     if (!bgm && typeof Audio !== 'undefined') {
-      bgm = new Audio('/static/audio/bgm.mp3');
+      bgm = new Audio('/audio/leberch-dark-academia-609498.mp3');
       bgm.loop = true;
       bgm.volume = 0.22;
       bgm.preload = 'auto';
+      bgm.addEventListener('error', () => {
+        startAmbientFallback();
+      });
     }
     return bgm;
   }
@@ -20,9 +46,15 @@
   function startBgmIfAllowed() {
     if (muted) return;
     const a = getBgm();
-    if (!a) return;
+    if (!a) {
+      startAmbientFallback();
+      return;
+    }
     if (!bgmStarted || a.paused) {
-      a.play().then(() => { bgmStarted = true; }).catch(() => {});
+      a.play().then(() => {
+        bgmStarted = true;
+        stopAmbientFallback();
+      }).catch(() => {});
     }
   }
 
@@ -92,6 +124,7 @@
       const a = getBgm();
       if (muted) {
         if (a) a.pause();
+        stopAmbientFallback();
       } else {
         tone(523.25, 0.08, 'triangle', 0.05);
         startBgmIfAllowed();

@@ -3304,6 +3304,67 @@ body {
       }
     }
 
+    /* ---------- SECTION UNDUH APK ---------- */
+    .apk-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    .apk-card h3 {
+      margin: 0 0 8px;
+      font: 700 1.15rem var(--f-disp);
+      color: var(--gold);
+    }
+    .apk-card p {
+      margin: 0 0 14px;
+      font-size: .88rem;
+      line-height: 1.6;
+      color: #d7dfec;
+    }
+    .apk-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .landing-apk-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #d8b268, #b88c3e);
+      color: #120d05;
+      font: 700 .88rem var(--f-sans);
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(216, 178, 104, .28);
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .landing-apk-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+    .apk-guide {
+      background: rgba(9, 14, 24, .72);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .apk-steps {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: .83rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+    .apk-steps li + li {
+      margin-top: 6px;
+    }
+    @media (max-width: 840px) {
+      .apk-grid { grid-template-columns: 1fr; }
+    }
+
     /* ---------- PUSAT MATERI INTERAKTIF & PRESENTASI ---------- */
     .materi-toolbar {
       width: min(1120px, 100%);
