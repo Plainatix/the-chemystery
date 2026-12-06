@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no, maximum-scale=1">
+<title>THE CHEMYSTERY</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="/static/images/icon.ico" type="image/x-icon">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a0f1b">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- PENGHALANG ORIENTASI: MEMAKSA MODE LANDSCAPE PADA HANDPHONE -->
+<div id="rotate-overlay" aria-live="assertive" role="alert">
+  <div class="rotate-card">
+    <div class="rotate-icon-wrap">
+      <svg class="rotate-phone-svg" viewBox="0 0 120 120" width="90" height="90" aria-hidden="true">
+        <circle cx="60" cy="60" r="54" fill="none" stroke="#2b3a57" stroke-width="2" stroke-dasharray="6 6"/>
+        <path d="M 60 12 A 48 48 0 0 1 108 60" fill="none" stroke="#c4a25f" stroke-width="3" stroke-linecap="round"/>
+        <polygon points="108,52 115,64 102,64" fill="#c4a25f"/>
+        <g class="phone-anim">
+          <rect x="42" y="24" width="36" height="72" rx="6" fill="#17233a" stroke="#5ea8a0" stroke-width="2.5"/>
+          <line x1="53" y1="31" x2="67" y2="31" stroke="#97a3b8" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="60" cy="87" r="3.5" fill="#c4a25f"/>
+          <rect x="46" y="36" width="28" height="44" fill="#0c1424" rx="2"/>
+        </g>
+      </svg>
+    </div>
+    <div class="eyebrow">Agensi Investigasi Kimia Forensik</div>
+    <h2 class="rotate-title"><small>THE</small> <em>CHEM</em>YSTERY</h2>
+    <div class="rotate-sub">MODE LANDSCAPE DIPERLUKAN</div>
+    <p class="rotate-desc">
+      Silakan putar smartphone Anda ke posisi mendatar (landscape) untuk mengamati naskah, petunjuk kimia, dan laboratorium virtual secara optimal.
+    </p>
+    <button class="btn primary" id="bForceLandscape">⛶ Layar Penuh &amp; Putar Otomatis</button>
+  </div>
+</div>
+
+<div id="app">
+
+  <!-- SCREEN 1: PILIH KASUS -->
+  <section id="menu" class="screen">
+    <div class="wrap">
+      <div class="menu-top-user-bar">
+        <div class="user-chip" id="menuUserChip">
+          <span class="user-chip-dot"></span>
+          <span id="menuUserChipText">Belum Masuk</span>
+        </div>
+        <div class="menu-top-buttons">
+          <button class="btn sm ghost" id="bMenuSfx" title="Suara Efek (SFX)">🔊 Suara</button>
+          <button class="btn sm ghost" id="bMenuAdmin" title="Buka Panel Admin Forensik">🛠 Panel Admin</button>
+          <button class="btn sm ghost" id="bMenuSwitchAccount" hidden>Ganti Akun</button>
+        </div>
+      </div>
+
+      <header class="case-selection-heading">
+        <div class="eyebrow">Agensi Investigasi Kimia Forensik</div>
+        <h1>Pilih Kasus</h1>
+        <p>Pilih pintu untuk memulai penyelidikan.</p>
+      </header>
+
+      <div class="case-door-grid" aria-label="Daftar kasus">
+        <article class="case-door-card is-available">
+          <div class="case-door-heading">
+            <span class="case-door-number">01</span>
+            <h2>Kasus 1</h2>
+          </div>
+
+          <button class="case-door-visual" id="case1Door" type="button" aria-label="Mulai Kasus 1">
+            <span class="case-door-light" aria-hidden="true"></span>
+            <img class="case-door-image case-door-image--closed" src="/static/images/DOORC.png" alt="">
+            <img class="case-door-image case-door-image--open" src="/static/images/DOORO.png" alt="">
+            <span class="case-door-prompt" aria-hidden="true">Buka Kasus</span>
+          </button>
+
+          <div class="case-door-description">
+            <span class="pill on">Tersedia</span>
+            <span class="case-progress-badge" id="case1Progress" hidden></span>
+            <h3>Halaman Empat Belas</h3>
+            <p>Naskah tua di perpustakaan SMA Arkana rusak semalam sebelum inspeksi museum. Fokus: asam-basa, titrasi, reaksi pengendapan, struktur atom.</p>
+            <button class="btn primary" id="bNew">Kasus Baru</button>
+          </div>
+        </article>
+
+        <article class="case-door-card is-available">
+          <div class="case-door-heading">
+            <span class="case-door-number">02</span>
+            <h2>Kasus 2</h2>
+          </div>
+
+          <button class="case-door-visual" id="case2Door" type="button" aria-label="Mulai Kasus 2">
+            <span class="case-door-light" aria-hidden="true"></span>
+            <img class="case-door-image case-door-image--closed" src="/static/images/DOORC.png" alt="">
+            <img class="case-door-image case-door-image--open" src="/static/images/DOORO.png" alt="">
+            <span class="case-door-prompt" aria-hidden="true">Buka Kasus</span>
+          </button>
+
+          <div class="case-door-description">
+            <span class="pill on">Tersedia</span>
+            <span class="case-progress-badge" id="case2Progress" hidden></span>
+            <h3>Tinta yang Menghilang</h3>
+            <p>Ungkap misteri hilangnya tinta kontrak di Atelier Vermilion lewat reaksi redoks, bilangan oksidasi, dan Sel Volta.</p>
+            <div class="row" style="justify-content:center;gap:8px;margin-top:4px">
+              <button class="btn primary" id="bNew2">Mulai Kasus Baru</button>
+              <button class="btn" id="bCont2" hidden>Lanjutkan</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-door-card is-available">
+          <div class="case-door-heading">
+            <span class="case-door-number">03</span>
+            <h2>Kasus 3</h2>
+          </div>
+
+          <button class="case-door-visual" id="case3Door" type="button" aria-label="Mulai Kasus 3">
+            <span class="case-door-light" aria-hidden="true"></span>
+            <img class="case-door-image case-door-image--closed" src="/static/images/DOORC.png" alt="">
+            <img class="case-door-image case-door-image--open" src="/static/images/DOORO.png" alt="">
+            <span class="case-door-prompt" aria-hidden="true">Buka Kasus</span>
+          </button>
+
+          <div class="case-door-description">
+            <span class="pill on">Tersedia</span>
+            <span class="case-progress-badge" id="case3Progress" hidden></span>
+            <h3>Merah Vermilion</h3>
+            <p>Telusuri kesetimbangan kimia dan senyawa karbon di Atelier Pigmen untuk mengungkap pemalsuan HgS.</p>
+            <div class="row" style="justify-content:center;gap:8px;margin-top:4px">
+              <button class="btn primary" id="bNew3">Mulai Kasus Baru</button>
+              <button class="btn" id="bCont3" hidden>Lanjutkan</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="menu-actions case-selection-actions">
+        <button class="btn" id="bCont" hidden>Lanjutkan</button>
+        <button class="btn primary" id="bMenuMateri" title="Buka halaman lengkap seluruh materi kimia Kasus 1–3">📚 Materi Kimia Lengkap</button>
+        <button class="btn" id="bMenuSandbox" title="Eksperimen bebas kation/anion, indikator, Sel Volta, dan Le Chatelier">🧪 Lab Bebas (Sandbox)</button>
+        <button class="btn ghost" id="bLeaderboard">🏆 Peringkat</button>
+        <button class="btn ghost" id="bMenuBadge">🏅 Kartu Lencana</button>
+        <button class="btn ghost" id="bHow">Cara Bermain</button>
+        <button class="btn ghost" id="bToggleFS" title="Mode Layar Penuh">⛶ Layar Penuh</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: GAMEPLAY UTAMA (BAR ORIGINAL DENGAN TRANSISI SINEMATIK) -->
+  <section id="game" class="screen" hidden>
+    <header class="hud">
+      <div class="hud-in">
+        <h2><small>THE</small> <em>CHEM</em>YSTERY</h2>
+        <div class="score" id="score"></div>
+        <nav class="nav" id="nav"></nav>
+        <button class="btn sm ghost" id="bGameSfx" title="Matikan Efek Suara" aria-label="Suara Efek">🔊</button>
+        <button class="btn sm ghost" id="bGameFS" title="Layar Penuh" aria-label="Layar Penuh">⛶</button>
+      </div>
+    </header>
+
+    <!-- NOTIFIKASI PULSA MODE ROAMING -->
+    <div id="roaming-notice" class="roaming-pulse-banner" aria-live="polite">
+      <span class="roaming-pulse-dot"></span>
+      <span id="roamingNoticeText">Mode Roaming Aktif — Sentuh titik untuk mencari petunjuk</span>
+    </div>
+
+    <main>
+      <div class="tabs-row">
+        <div class="tabs" id="tabs"></div>
+        <div class="current-scene-tag" id="sceneBadge">Ruang Baca</div>
+      </div>
+      <div id="stage-container">
+        <div id="stage"></div>
+        <div class="stage-scanline" aria-hidden="true"></div>
+        <div class="stage-zoom-controls">
+          <button type="button" class="stage-zoom-btn" id="bStageZoomIn" title="Perbesar (Zoom In)">＋</button>
+          <button type="button" class="stage-zoom-btn" id="bStageZoomReset" title="Atur Ulang Zoom"><span class="stage-zoom-display" id="stageZoomDisplay">100%</span></button>
+          <button type="button" class="stage-zoom-btn" id="bStageZoomOut" title="Perkecil (Zoom Out)">－</button>
+        </div>
+        <div class="stage-pan-hint" id="stagePanHint">🔍 Tarik/Geser sudut pandang · Scroll / Cubit untuk Zoom</div>
+      </div>
+      <div class="below">
+        <div class="box">
+          <div class="box-head">
+            <h3>Yang bisa diperiksa di sini</h3>
+            <span class="mono" style="font-size:.7rem;color:var(--muted)">Sentuh lokasi / saksi</span>
+          </div>
+          <div class="list" id="spots"></div>
+        </div>
+        <div class="box">
+          <div class="box-head">
+            <h3>Tujuan penyelidikan</h3>
+            <span class="mono" id="objProgress" style="font-size:.7rem;color:var(--teal)"></span>
+          </div>
+          <ul class="obj" id="objs"></ul>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- SCREEN 3: PANEL KONTROL ADMIN (TINJAU SEMUA AKUN PENGGUNA) -->
+  <section id="admin" class="screen" hidden></section>
+</div>
+
+<!-- LAYER MODAL (SEMUA POPUP DI-CENTER DI TENGAH LAYAR) -->
+<div id="layer"></div>
+
+<!-- DIALOG VISUAL NOVEL -->
+<div id="dialog" hidden></div>
+
+<!-- TOAST PEMBERITAHUAN -->
+<div id="toast" role="status"></div>
+
+<script src="/static/js/sfx.js"></script>
+<script src="/static/js/data.js"></script>
+<script src="/static/js/case2.js"></script>
+<script src="/static/js/case3.js"></script>
+<script src="/static/js/auth.js"></script>
+<script src="/static/js/admin.js"></script>
+<script src="/static/js/engine.js"></script>
+<script src="/static/js/lab.js"></script>
+<script src="/static/js/board.js"></script>
+<script src="/static/js/sandbox.js"></script>
+<script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function () {}); }</script>
+</body>
+</html>

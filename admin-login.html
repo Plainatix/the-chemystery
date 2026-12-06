@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e18">
+  <title>Masuk Guru / Admin — THE CHEMYSTERY</title>
+  <link rel="icon" href="/static/images/icon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="account-page">
+  <main class="account-layout">
+    <a class="account-back-link" href="/">← Kembali ke beranda</a>
+    <section class="account-panel" aria-labelledby="adminLoginHeading">
+      <a class="account-brand" href="/" aria-label="THE CHEMYSTERY, beranda">
+        <img src="/static/images/logo.png" alt="">
+        <span>THE <em>CHEM</em>YSTERY</span>
+      </a>
+      <span class="account-eyebrow">Akses Pengawasan</span>
+      <h1 id="adminLoginHeading">Masuk Guru / Admin</h1>
+      <p class="account-intro">Gunakan akun pengawas untuk meninjau akun dan progres investigasi siswa.</p>
+
+      <form class="account-form" id="adminLoginForm">
+        <label for="adminUsername">Username</label>
+        <input id="adminUsername" name="username" type="text" autocomplete="username" required>
+        <label for="adminPassword">Kata sandi</label>
+        <input id="adminPassword" name="password" type="password" autocomplete="current-password" required>
+        <p class="account-feedback" id="adminLoginFeedback" role="status" aria-live="polite"></p>
+        <button class="btn primary account-submit" type="submit">Masuk ke panel pengawasan</button>
+      </form>
+
+      <p class="account-admin-link"><a href="/akun.html?mode=login">Kembali ke masuk investigator</a></p>
+    </section>
+  </main>
+  <script src="/static/js/auth.js"></script>
+  <script src="/static/js/admin-login.js"></script>
+</body>
+</html>

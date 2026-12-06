@@ -1,0 +1,21 @@
+{
+  "name": "THE CHEMYSTERY — Investigasi Kimia Forensik",
+  "short_name": "THE CHEMYSTERY",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#090e18",
+  "theme_color": "#090e18",
+  "icons": [
+    {
+      "src": "/static/images/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/static/images/icon.ico",
+      "sizes": "64x64",
+      "type": "image/x-icon"
+    }
+  ]
+}

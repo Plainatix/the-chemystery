@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e18">
+  <title>THE CHEMYSTERY — Investigasi Kimia Forensik</title>
+  <meta name="description" content="Game investigasi kimia forensik SMA: pecahkan 3 kasus misteri lewat uji lab virtual, titrasi, Sel Volta, kesetimbangan Le Chatelier, pusat materi, dan papan peringkat kelas.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="THE CHEMYSTERY — Investigasi Kimia Forensik">
+  <meta property="og:description" content="Pecahkan 3 kasus misteri kimia forensik dengan laboratorium virtual interaktif, papan bukti benang merah, materi kurikulum SMA, dan papan peringkat kelas.">
+  <meta property="og:image" content="/static/images/logo.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/static/images/icon.ico" type="image/x-icon">
+  <script>
+    if (window.localStorage.getItem("chemystery-background-theme") === "dark") {
+      document.documentElement.dataset.theme = "dark";
+    }
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/landing.css">
+</head>
+<body>
+  <div class="ambient-background" aria-hidden="true">
+    <svg preserveAspectRatio="xMidYMid slice" viewBox="10 10 80 80">
+      <path class="ambient-out-top" fill="#e8d5af" fill-opacity=".42" d="M37-5C25.1-14.7,5.7-19.1-9.2-10-28.5,1.8-32.7,31.1-19.8,49c15.5,21.5,52.6,22,67.2,2.3C59.4,35,53.7,8.5,37-5Z"></path>
+      <path class="ambient-in-top" fill="#e5d9ef" fill-opacity=".32" d="M20.6,4.1C11.6,1.5-1.9,2.5-8,11.2-16.3,23.1-8.2,45.6,7.4,50S42.1,38.9,41,24.5C40.2,14.1,29.4,6.6,20.6,4.1Z"></path>
+      <path class="ambient-out-bottom" fill="#d9eae5" fill-opacity=".4" d="M105.9,48.6c-12.4-8.2-29.3-4.8-39.4.8-23.4,12.8-37.7,51.9-19.1,74.1s63.9,15.3,76-5.6c7.6-13.3,1.8-31.1-2.3-43.8C117.6,63.3,114.7,54.3,105.9,48.6Z"></path>
+      <path class="ambient-in-bottom" fill="#dce8f4" fill-opacity=".34" d="M102,67.1c-9.6-6.1-22-3.1-29.5,2-15.4,10.7-19.6,37.5-7.6,47.8s35.9,3.9,44.5-12.5C115.5,92.6,113.9,74.6,102,67.1Z"></path>
+    </svg>
+  </div>
+  <header class="landing-nav">
+    <a class="landing-brand" href="/" aria-label="THE CHEMYSTERY, beranda">
+      <img class="brand-logo" src="/static/images/logo.png" alt="">
+      <span>THE <em>CHEM</em>YSTERY</span>
+    </a>
+
+    <div class="nav-actions">
+      <a class="nav-link" href="/materi.html">Materi</a>
+      <a class="nav-link" href="/landing.html" aria-current="page">Game</a>
+      <details class="account-menu">
+        <summary data-tooltip="Pengaturan Akun" aria-label="Pengaturan Akun" title="Pengaturan Akun">
+          <svg class="account-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.5"></circle>
+            <path d="M5 20c.7-3.1 3.2-5 7-5s6.3 1.9 7 5"></path>
+          </svg>
+        </summary>
+        <nav class="account-dropdown" aria-label="Menu akun">
+          <a href="/akun.html?mode=login">Masuk</a>
+          <a href="/akun.html?mode=register">Daftar akun baru</a>
+          <a href="/admin-login.html">Masuk sebagai guru/admin</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main class="landing-main">
+    <section class="landing-hero" aria-label="THE CHEMYSTERY">
+      <div class="landing-copy">
+        <div class="eyebrow">Agensi Investigasi Kimia Forensik · SMA Kurikulum Merdeka</div>
+        <h1 class="landing-logo"><small>THE</small><em>CHEM</em>YSTERY</h1>
+        <p class="tag">Pecahkan misteri kriminal di sekolah dan atelier seni lewat eksperimen kimia forensik: titrasi buret, Sel Volta, pergeseran kesetimbangan, hingga wawancara saksi.</p>
+        <div class="landing-hero-links">
+          <a class="landing-chip-link" href="#mini-lab">🧪 Coba Mini-Lab</a>
+          <a class="landing-chip-link" href="/materi.html">📚 Pusat Materi Lengkap</a>
+          <a class="landing-chip-link" href="/index.html?sandbox=1">🔬 Lab Bebas (Sandbox)</a>
+          <a class="landing-chip-link" href="/akun.html?mode=register">📝 Daftar Akun Siswa</a>
+        </div>
+        <div class="landing-stats" aria-label="Ringkasan konten">
+          <div class="landing-stat"><b>3</b><span>Kasus Penuh</span></div>
+          <div class="landing-stat"><b>15+</b><span>Mini-Game &amp; Uji Lab</span></div>
+          <div class="landing-stat"><b>6</b><span>Modul Materi</span></div>
+          <div class="landing-stat"><b>Cloud</b><span>Simpan Progres &amp; Peringkat</span></div>
+        </div>
+      </div>
+      <a class="play-button" href="/index.html">
+        <span>Mainkan</span>
+        <span class="play-button__inner" aria-hidden="true">
+          <span class="play-button__blobs">
+            <span class="play-button__blob"></span>
+            <span class="play-button__blob"></span>
+            <span class="play-button__blob"></span>
+            <span class="play-button__blob"></span>
+          </span>
+        </span>
+      </a>
+    </section>
+
+    <!-- MINI-LAB DEMO INTERAKTIF TANPA LOGIN -->
+    <section id="mini-lab" class="landing-section landing-panel" aria-label="Simulasi Mini-Lab Forensik">
+      <div class="landing-section-head">
+        <div>
+          <div class="eyebrow">Pratinjau Interaktif Tanpa Login</div>
+          <h2>Uji Sampel #04 di Meja Forensik</h2>
+        </div>
+        <span class="landing-badge">Simulasi Langsung</span>
+      </div>
+      <div class="minilab-grid">
+        <div class="minilab-beaker-card">
+          <div class="minilab-beaker-stage">
+            <svg viewBox="0 0 180 170" width="160" height="150" aria-hidden="true">
+              <defs>
+                <linearGradient id="mlGlass" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0%" stop-color="#94a3b8" stop-opacity=".28"/>
+                  <stop offset="50%" stop-color="#e2e8f0" stop-opacity=".08"/>
+                  <stop offset="100%" stop-color="#94a3b8" stop-opacity=".24"/>
+                </linearGradient>
+              </defs>
+              <rect x="46" y="34" width="88" height="114" rx="10" fill="url(#mlGlass)" stroke="#64748b" stroke-width="2.5"/>
+              <path d="M40 34h100" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round"/>
+              <rect id="mlLiquid" x="49" y="76" width="82" height="69" rx="7" fill="#38bdf8" fill-opacity=".25"/>
+              <ellipse id="mlPrecipitate" cx="90" cy="140" rx="34" ry="5" fill="#f8fafc" fill-opacity="0"/>
+              <line x1="56" y1="62" x2="68" y2="62" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="56" y1="90" x2="72" y2="90" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="56" y1="118" x2="68" y2="118" stroke="#94a3b8" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="minilab-readout" id="mlReadout">
+            <b>Sampel #04 (Noda Naskah):</b> Larutan bening tak berwarna. Pilih pereaksi di sebelah kanan untuk menguji kandungan ionnya.
+          </div>
+        </div>
+
+        <div class="minilab-controls">
+          <div class="minilab-step-label">1. Teteskan Pereaksi Uji:</div>
+          <div class="minilab-reagents">
+            <button type="button" class="minilab-btn" data-reagent="univ">🌈 Indikator Universal</button>
+            <button type="button" class="minilab-btn" data-reagent="bacl2">🧪 Teteskan BaCl₂</button>
+            <button type="button" class="minilab-btn" data-reagent="agno3">💧 Teteskan AgNO₃</button>
+          </div>
+          <div class="minilab-step-label">2. Simpulkan Identitas Sampel #04:</div>
+          <div class="minilab-guesses">
+            <button type="button" class="minilab-guess" data-guess="h2so4">H₂SO₄ (Asam Sulfat)</button>
+            <button type="button" class="minilab-guess" data-guess="hcl">HCl (Asam Klorida)</button>
+            <button type="button" class="minilab-guess" data-guess="naoh">NaOH (Basa Kuat)</button>
+          </div>
+          <div class="minilab-verdict" id="mlVerdict" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAFTAR 3 KASUS -->
+    <section class="landing-section" aria-label="Daftar Kasus Investigasi">
+      <div class="landing-section-head">
+        <div>
+          <div class="eyebrow">Alur Cerita &amp; Topik Kimia</div>
+          <h2>3 Kasus Misteri Forensik</h2>
+        </div>
+        <a class="landing-chip-link" href="/index.html">Buka Semua Pintu Kasus →</a>
+      </div>
+      <div class="landing-cases-grid">
+        <article class="landing-case-card">
+          <div class="landing-case-num">KASUS 01</div>
+          <h3>Halaman Empat Belas</h3>
+          <p>Naskah tua perpustakaan rusak oleh cairan korosif sebelum inspeksi museum. Ungkap pelakunya lewat uji pH, pengendapan ion, dan titrasi buret.</p>
+          <div class="landing-tags">
+            <span>Asam-Basa</span><span>Titrasi</span><span>Pengendapan</span>
+          </div>
+          <div class="landing-case-actions">
+            <a href="/index.html" class="landing-link-gold">Mainkan Kasus 1 →</a>
+            <a href="/materi.html?topik=titrasi-asam-basa" class="landing-link-muted">Pelajari Titrasi</a>
+          </div>
+        </article>
+
+        <article class="landing-case-card">
+          <div class="landing-case-num">KASUS 02</div>
+          <h3>Tinta yang Menghilang</h3>
+          <p>Kontrak penting di Atelier Vermilion mendadak memudar. Pakai Senter UV 365 nm, penyetaraan redoks, dan Simulator Sel Volta untuk membongkar rekayasa tinta.</p>
+          <div class="landing-tags">
+            <span>Redoks</span><span>Biloks</span><span>Sel Volta</span>
+          </div>
+          <div class="landing-case-actions">
+            <a href="/index.html" class="landing-link-gold">Mainkan Kasus 2 →</a>
+            <a href="/materi.html?topik=redoks" class="landing-link-muted">Pelajari Redoks</a>
+          </div>
+        </article>
+
+        <article class="landing-case-card">
+          <div class="landing-case-num">KASUS 03</div>
+          <h3>Merah Vermilion</h3>
+          <p>Dugaan pemalsuan pigmen HgS dan pelarut organik di Atelier Pigmen. Analisis pergeseran Le Chatelier, tetapan Kc, ester, dan uji Air Bromin (Br₂).</p>
+          <div class="landing-tags">
+            <span>Kesetimbangan Kc</span><span>Le Chatelier</span><span>Alkena/Ester</span>
+          </div>
+          <div class="landing-case-actions">
+            <a href="/index.html" class="landing-link-gold">Mainkan Kasus 3 →</a>
+            <a href="/materi.html?topik=kesetimbangan" class="landing-link-muted">Pelajari Kesetimbangan</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PILAR FITUR -->
+    <section class="landing-section" aria-label="Fitur Utama Platform">
+      <div class="landing-section-head">
+        <div>
+          <div class="eyebrow">Mengapa THE CHEMYSTERY?</div>
+          <h2>Belajar Kimia Rasa Game Detektif</h2>
+        </div>
+      </div>
+      <div class="landing-pillars-grid">
+        <div class="landing-pillar">
+          <div class="landing-pillar-ico">🔬</div>
+          <h3>Lab Virtual &amp; Simulasi</h3>
+          <p>Teteskan indikator, putar keran buret titrasi, rakit elektroda Sel Volta, dan uji reagen Br₂ langsung di layar.</p>
+        </div>
+        <div class="landing-pillar">
+          <div class="landing-pillar-ico">🕸️</div>
+          <h3>Papan Bukti &amp; Saksi</h3>
+          <p>Hubungkan temuan forensik dengan benang merah dan tunjukkan bukti saat menginterogasi saksi untuk mematahkan alibi.</p>
+        </div>
+        <div class="landing-pillar">
+          <div class="landing-pillar-ico">📚</div>
+          <h3>Notebook &amp; Pusat Materi</h3>
+          <p>Setiap kasus dilengkapi Notebook rumus praktis dan tautan langsung ke 6 modul materi Kurikulum SMA.</p>
+        </div>
+        <div class="landing-pillar">
+          <div class="landing-pillar-ico">🏅</div>
+          <h3>Peringkat &amp; Kartu Lencana</h3>
+          <p>Kumpulkan skor K1–K3, naikkan pangkat investigator di Papan Peringkat kelas, dan cetak Kartu Lencana PDF.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="landing-section landing-panel" aria-label="Pertanyaan Umum">
+      <div class="landing-section-head">
+        <div>
+          <div class="eyebrow">Tanya Jawab</div>
+          <h2>Pertanyaan Umum</h2>
+        </div>
+      </div>
+      <div class="landing-faq-list">
+        <details class="landing-faq" open>
+          <summary>Apakah THE CHEMYSTERY gratis dan bisa langsung dimainkan?</summary>
+          <p>Ya, gratis! Kamu bisa langsung masuk ke menu game lewat tombol <b>Mainkan</b>, atau membuat akun siswa di <a href="/akun.html?mode=register">laman pendaftaran</a> supaya progres kasus, skor, dan lencana tersimpan otomatis di cloud.</p>
+        </details>
+        <details class="landing-faq">
+          <summary>Materi kimia apa saja yang dilatih di dalam game?</summary>
+          <p>Mencakup Molaritas, Stoikiometri, Asam-Basa &amp; Titrasi (Kasus 1), Reaksi Redoks, Biloks &amp; Sel Volta (Kasus 2), serta Kesetimbangan Kimia (Kc, Kp, α, Le Chatelier) dan Senyawa Karbon (Kasus 3).</p>
+        </details>
+        <details class="landing-faq">
+          <summary>Bagaimana guru memantau progres dan nilai siswa?</summary>
+          <p>Guru/Administrator dapat masuk melalui <a href="/admin-login.html">Panel Admin Forensik</a> untuk memantau skor dan status ketuntasan siswa per kelas (10A–12J), menambah akun, atau mereset progres kasus.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer class="landing-footer">
+      <div><strong>THE CHEMYSTERY</strong> · Agensi Investigasi Kimia Forensik</div>
+      <div class="landing-footer-links">
+        <a href="/index.html">Mainkan Game</a>
+        <a href="/materi.html">Pusat Materi</a>
+        <a href="/akun.html?mode=login">Masuk Siswa</a>
+        <a href="/admin-login.html">Panel Guru</a>
+      </div>
+    </footer>
+  </main>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs>
+      <filter id="blob-goo">
+        <feGaussianBlur in="SourceGraphic" result="blur" stdDeviation="10"></feGaussianBlur>
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 21 -7" result="goo"></feColorMatrix>
+        <feBlend in2="goo" in="SourceGraphic" result="mix"></feBlend>
+      </filter>
+    </defs>
+  </svg>
+  <button class="theme-toggle" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false" title="Aktifkan mode gelap">
+    <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path>
+    </svg>
+    <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+    </svg>
+  </button>
+  <script src="/static/js/landing.js" defer></script>
+  <script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function () {}); }</script>
+</body>
+</html>

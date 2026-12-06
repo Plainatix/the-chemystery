@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e18">
+  <title>Pusat Materi Kimia Lengkap — THE CHEMYSTERY</title>
+  <meta name="description" content="Pusat materi kimia SMA Kurikulum Merdeka lengkap untuk Kasus 1–3 THE CHEMYSTERY: Struktur Atom, Stoikiometri, Asam-Basa & Titrasi, Redoks, Sel Volta, Kesetimbangan, Le Chatelier, dan Senyawa Karbon.">
+  <link rel="icon" href="/static/images/icon.ico" type="image/x-icon">
+  <script>
+    if (window.localStorage.getItem("chemystery-background-theme") === "dark") {
+      document.documentElement.dataset.theme = "dark";
+    }
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/landing.css">
+</head>
+<body>
+  <div class="ambient-background" aria-hidden="true">
+    <svg preserveAspectRatio="xMidYMid slice" viewBox="10 10 80 80">
+      <path class="ambient-out-top" fill="#e8d5af" fill-opacity=".42" d="M37-5C25.1-14.7,5.7-19.1-9.2-10-28.5,1.8-32.7,31.1-19.8,49c15.5,21.5,52.6,22,67.2,2.3C59.4,35,53.7,8.5,37-5Z"></path>
+      <path class="ambient-in-top" fill="#e5d9ef" fill-opacity=".32" d="M20.6,4.1C11.6,1.5-1.9,2.5-8,11.2-16.3,23.1-8.2,45.6,7.4,50S42.1,38.9,41,24.5C40.2,14.1,29.4,6.6,20.6,4.1Z"></path>
+      <path class="ambient-out-bottom" fill="#d9eae5" fill-opacity=".4" d="M105.9,48.6c-12.4-8.2-29.3-4.8-39.4.8-23.4,12.8-37.7,51.9-19.1,74.1s63.9,15.3,76-5.6c7.6-13.3,1.8-31.1-2.3-43.8C117.6,63.3,114.7,54.3,105.9,48.6Z"></path>
+      <path class="ambient-in-bottom" fill="#dce8f4" fill-opacity=".34" d="M102,67.1c-9.6-6.1-22-3.1-29.5,2-15.4,10.7-19.6,37.5-7.6,47.8s35.9,3.9,44.5-12.5C115.5,92.6,113.9,74.6,102,67.1Z"></path>
+    </svg>
+  </div>
+
+  <header class="landing-nav">
+    <a class="landing-brand" href="/" aria-label="THE CHEMYSTERY, beranda">
+      <img class="brand-logo" src="/static/images/logo.png" alt="">
+      <span>THE <em>CHEM</em>YSTERY</span>
+    </a>
+
+    <div class="nav-actions">
+      <a class="nav-link" href="/materi.html" aria-current="page">Materi</a>
+      <a class="nav-link" href="/index.html">Pilih Kasus</a>
+      <a class="nav-link" href="/index.html?sandbox=1">Lab Bebas</a>
+      <details class="account-menu">
+        <summary data-tooltip="Pengaturan Akun" aria-label="Pengaturan Akun" title="Pengaturan Akun">
+          <svg class="account-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.5"></circle>
+            <path d="M5 20c.7-3.1 3.2-5 7-5s6.3 1.9 7 5"></path>
+          </svg>
+        </summary>
+        <nav class="account-dropdown" aria-label="Menu akun">
+          <a href="/akun.html?mode=login">Masuk</a>
+          <a href="/akun.html?mode=register">Daftar akun baru</a>
+          <a href="/admin-login.html">Masuk sebagai guru/admin</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <!-- KATALOG PUSAT MATERI -->
+  <main id="materiCatalog" class="materi-catalog">
+    <header class="materi-catalog__heading">
+      <p class="materi-kicker">Kurikulum Merdeka SMA · Referensi Kasus 1, 2, &amp; 3</p>
+      <h1 class="materi-catalog__title">Pusat <em>Materi</em> Kimia Forensik</h1>
+      <p class="materi-catalog__intro">
+        Seluruh konsep kimia yang diujikan di dalam game — lengkap dengan rumus, tabel indikator, persamaan ionik, kalkulator interaktif, contoh soal, dan kuis evaluasi diri.
+      </p>
+      <div class="materi-actions-row" style="justify-content:center">
+        <a class="btn primary" href="/index.html">🎮 Kembali ke Pilih Kasus</a>
+        <a class="btn" href="/index.html?sandbox=1">🧪 Buka Lab Bebas (Sandbox)</a>
+      </div>
+    </header>
+
+    <div class="materi-toolbar">
+      <div class="materi-filter-bar" role="group" aria-label="Filter materi berdasarkan kasus">
+        <button type="button" class="materi-filter-btn is-active" data-materi-filter="all">Semua Modul (9)</button>
+        <button type="button" class="materi-filter-btn" data-materi-filter="k1">Kasus 1: Asam-Basa &amp; Titrasi</button>
+        <button type="button" class="materi-filter-btn" data-materi-filter="k2">Kasus 2: Redoks &amp; Elektrokimia</button>
+        <button type="button" class="materi-filter-btn" data-materi-filter="k3">Kasus 3: Laju, Kesetimbangan &amp; Karbon</button>
+      </div>
+      <button type="button" class="materi-mode-btn" id="bMateriFullAll">📖 Tampilkan Semua Materi (Mode Presentasi)</button>
+    </div>
+
+    <div id="materiCatalogGrid" class="materi-grid">
+      <a class="materi-card" data-case="k1" href="/materi.html?topik=struktur-atom">
+        <p class="materi-card__category">Kasus 1 · Modul 01</p>
+        <h2>Struktur Atom, Konfigurasi Elektron &amp; Tabel Periodik</h2>
+        <p class="materi-card__desc">Nomor atom Z, kulit elektron (2, 8, 8…), elektron valensi, penentuan golongan &amp; periode, serta sandi lemari laboratorium.</p>
+        <div class="materi-card__open">Buka Modul &amp; Kalkulator Bohr <span>→</span></div>
+      </a>
+
+      <a class="materi-card" data-case="k1" href="/materi.html?topik=stoikiometri">
+        <p class="materi-card__category">Kasus 1 · Modul 02</p>
+        <h2>Mol, Molaritas, Pengenceran &amp; Stoikiometri Larutan</h2>
+        <p class="materi-card__desc">Konsep mol (n = M·V = m/Mr), hukum pengenceran M₁V₁ = M₂V₂, pereaksi pembatas, dan rasio koefisien persamaan reaksi.</p>
+        <div class="materi-card__open">Buka Modul &amp; Kalkulator Pengenceran <span>→</span></div>
+      </a>
+
+      <a class="materi-card" data-case="k1" href="/materi.html?topik=titrasi-asam-basa">
+        <p class="materi-card__category">Kasus 1 · Modul 03</p>
+        <h2>Asam-Basa, pH, Reaksi Pengendapan &amp; Titrasi Buret</h2>
+        <p class="materi-card__desc">Teori Arrhenius/Brønsted-Lowry, pH asam kuat, tabel trayek indikator, uji ion BaSO₄/AgCl/PbI₂, dan rumus titrasi a·Ma·Va = b·Mb·Vb.</p>
+        <div class="materi-card__open">Buka Modul &amp; Simulator Titrasi <span>→</span></div>
+      </a>
+
+      <a class="materi-card" data-case="k2" href="/materi.html?topik=redoks">
+        <p class="materi-card__category">Kasus 2 · Modul 04</p>
+        <h2>Reaksi Redoks, Bilangan Oksidasi &amp; Penyetaraan</h2>
+        <p class="materi-card__desc">Aturan biloks, oksidator vs reduktor, 4 pola reaksi redoks, penyetaraan setengah reaksi suasana asam &amp; basa, serta uji KI-Amilum &amp; KMnO₄.</p>
+        <div class="materi-card__open">Buka Modul &amp; Latihan Penyetaraan <span>→</span></div>
+      </a>
+
+      <a class="materi-card" data-case="k2" href="/materi.html?topik=sel-volta">
+        <p class="materi-card__category">Kasus 2 · Modul 05</p>
+        <h2>Elektrokimia, Deret Volta &amp; Potensial Sel (E°sel)</h2>
+        <p class="materi-card__desc">Prinsip anoda (oksidasi) &amp; katoda (reduksi), jembatan garam KNO₃, notasi sel, Deret Volta lengkap, dan perhitungan E°sel spontan.</p>
+        <div class="materi-card__open">Buka Modul &amp; Kalkulator Sel Volta <span>→</span></div>
+      </a>
+
+      <a class="materi-card" data-case="k2" href="/materi.html?topik=elektrolisis-korosi">
+        <p class="materi-card__category">Kasus 2 · Modul 06</p>
+        <h2>Sel Elektrolisis, Hukum Faraday &amp; Korosi Logam</h2>
+        <p class="materi-card__desc">Reaksi katoda/anoda elektrolisis (KNAP), perhitungan massa endapan Faraday (W = e·i·t / 96500), mekanisme korosi besi, dan proteksi katodik.</p>
+        <div class="materi-card__open">Buka Modul &amp; Kalkulator Faraday <span>→</span></div>
+      </a>
+
+      <a class="materi-card" data-case="k3" href="/materi.html?topik=laju-reaksi">
+        <p class="materi-card__category">Kasus 3 · Modul 07</p>
+        <h2>Laju Reaksi, Teori Tumbukan &amp; Energi Aktivasi (Ea)</h2>
+        <p class="materi-card__desc">Persamaan laju v = k[A]ˣ[B]ʸ, orde reaksi, teori tumbukan efektif, kurva penurunan Ea oleh katalis, serta 4 faktor percepatan reaksi.</p>
+        <div class="materi-card__open">Buka Modul &amp; Kalkulator Orde Laju <span>→</span></div>
+      </a>
+
+      <a class="materi-card" data-case="k3" href="/materi.html?topik=kesetimbangan">
+        <p class="materi-card__category">Kasus 3 · Modul 08</p>
+        <h2>Kesetimbangan Kimia (Kc, Kp, α) &amp; Asas Le Chatelier</h2>
+        <p class="materi-card__desc">Kesetimbangan homogen vs heterogen, hubungan Kp = Kc(RT)^Δn, derajat disosiasi (α), tabel M-B-S, dan pergeseran kesetimbangan.</p>
+        <div class="materi-card__open">Buka Modul &amp; Kalkulator Disosiasi <span>→</span></div>
+      </a>
+
+      <a class="materi-card" data-case="k3" href="/materi.html?topik=senyawa-karbon">
+        <p class="materi-card__category">Kasus 3 · Modul 09</p>
+        <h2>Hidrokarbon (Alkana/Alkena) &amp; Gugus Fungsi Karbon</h2>
+        <p class="materi-card__desc">Ikatan tunggal C−C vs rangkap C=C, reaksi adisi Air Bromin (Br₂), Alkohol (−OH), Asam Karboksilat (−COOH), dan reaksi Esterifikasi (−COO−).</p>
+        <div class="materi-card__open">Buka Modul &amp; Identifikasi Gugus Fungsi <span>→</span></div>
+      </a>
+    </div>
+
+    <div id="materiFullDeck" class="materi-full-deck" hidden></div>
+  </main>
+
+  <!-- HALAMAN DETAIL MODUL (/materi/<slug>) -->
+  <main id="materiDetail" class="materi-detail" hidden>
+    <a class="materi-back" href="/materi.html">← Semua Modul Materi</a>
+    <div id="materiContent" class="materi-scroll"></div>
+  </main>
+
+  <!-- ==================== TEMPLATE 1: STRUKTUR ATOM ==================== -->
+  <template id="materi-template-struktur-atom">
+    <section class="materi-slide">
+      <article class="materi-slide__panel">
+        <p class="materi-kicker">Kasus 1 · Modul 01 · Struktur Atom &amp; Sistem Periodik</p>
+        <h1 class="materi-slide__title">Struktur <em>Atom</em> &amp; Elektron Valensi</h1>
+        <div class="materi-content">
+          <p>Setiap unsur di alam dikenali dari <strong>nomor atom (Z)</strong> yang menyatakan jumlah proton di dalam inti atom (dan sama dengan jumlah elektron pada atom netral). Nomor massa (<strong>A</strong>) adalah jumlah proton + neutron.</p>
+          <div class="materi-formula">
+            <span>Z = p = e⁻ (netral)</span>
+            <span class="materi-formula__separator">·</span>
+            <span>n = A − Z</span>
+          </div>
+          <div class="materi-example-strip">
+            <div><strong>Kulit K, L, M, N</strong><span>Kapasitas elektron per kulit menurut model Bohr: 2, 8, 18, 32 (atau 2, 8, 8,… untuk Z ≤ 20).</span></div>
+            <div><strong>Elektron Valensi</strong><span>Elektron pada kulit terluar; menentukan sifat kimia &amp; nomor Golongan A.</span></div>
+            <div><strong>Jumlah Kulit</strong><span>Menentukan letak <b>Periode</b> unsur di dalam Tabel Periodik.</span></div>
+          </div>
+          <div class="materi-note">
+            <strong>Kaitan dengan Kasus 1 (Halaman Empat Belas):</strong>
+            <p>Untuk membuka lemari bahan kimia, investigator membaca poster periodik: <b>S (Z=16) → 2.8.6</b> (elektron valensi = 6, golongan VIA), <b>Cl (Z=17) → 2.8.7</b> (golongan VIIA), dan <b>Na (Z=11) → 2.8.1</b> (nomor atom = 11).</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="materi-slide">
+      <article class="materi-slide__panel materi-slide__panel--wide">
+        <h2 class="materi-slide__heading">Tabel Periodik Unsur Interaktif (118 Unsur)</h2>
+        <div class="materi-content materi-content--wide">
+          <p>Klik salah satu kotak unsur untuk melihat arti setiap angka di dalamnya (dalam Bahasa Indonesia) sekaligus menyinkronkan kalkulator konfigurasi elektron di slide berikutnya.</p>
+          <div class="pt-widget-host" data-tool="periodic-table"></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="materi-slide">
+      <article class="materi-slide__panel">
+        <h2 class="materi-slide__heading">Sifat Periodik &amp; Kalkulator Bohr</h2>
+        <div class="materi-content">
+          <div class="materi-definition-list">
+            <p><strong>Jari-jari Atom</strong><span>Dalam satu golongan (atas → bawah) makin besar; dalam satu periode (kiri → kanan) makin kecil.</span></p>
+            <p><strong>Energi Ionisasi</strong><span>Energi minimum untuk melepas 1 elektron terluar; makin ke kanan-atas makin besar.</span></p>
+            <p><strong>Keelektronegatifan</strong><span>Kecenderungan menarik pasangan elektron ikatan; tertinggi pada Fluorin (F).</span></p>
+          </div>
+
+          <div class="materi-tool-box" data-tool="bohr">
+            <h3>⚛️ Kalkulator Konfigurasi Elektron Interaktif (Z = 1 – 36)</h3>
+            <div class="materi-tool-inputs">
+              <label>Masukkan Nomor Atom (Z):
+                <input type="number" min="1" max="36" value="16">
+              </label>
+            </div>
+            <div class="materi-tool-out" data-out="bohr"></div>
+          </div>
+
+          <div class="materi-quiz-box" data-quiz="b" data-exp="Z = 17 (Cl) memiliki susunan kulit 2 · 8 · 7 sehingga elektron valensinya 7 (Golongan VIIA, Periode 3)." data-hint="Isi kulit K=2, L=8, sisanya masuk kulit M.">
+            <h4>📝 Cek Pemahaman Cepat</h4>
+            <p>Unsur Klorin (Cl) memiliki nomor atom Z = 17. Berapa jumlah elektron valensi dan letak periodenya?</p>
+            <div class="materi-quiz-opts">
+              <button type="button" data-opt="a">Valensi 5, Periode 3</button>
+              <button type="button" data-opt="b">Valensi 7, Periode 3</button>
+              <button type="button" data-opt="c">Valensi 7, Periode 2</button>
+            </div>
+            <div class="materi-quiz-fb" hidden></div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </template>
+
+  <!-- ==================== TEMPLATE 2: STOIKIOMETRI ==================== -->
+  <template id="materi-template-stoikiometri">
+    <section class="materi-slide">
+      <article class="materi-slide__panel">
+        <p class="materi-kicker">Kasus 1 · Modul 02 · Stoikiometri &amp; Larutan</p>
+        <h1 class="materi-slide__title">Mol, <em>Molaritas</em> &amp; Pengenceran</h1>
+        <div class="materi-content">
+          <p>Dalam kimia analitik dan forensik, jumlah zat diukur dalam satuan <strong>mol</strong>. Untuk larutan, konsentrasi paling umum dinyatakan dalam <strong>Molaritas (M)</strong> yaitu jumlah mol zat terlarut per liter larutan (atau mmol per mL).</p>
+          <div class="materi-stoich-formulas">
+            <div><strong>n = m / Mr = M × V(L)</strong><span>Mol (mol) dari massa (gram) atau konsentrasi (M) × volume (L). Dalam satuan mL: <b>mmol = M × V(mL)</b>.</span></div>
+            <div><strong>M₁ · V₁ = M₂ · V₂</strong><span>Hukum Pengenceran: saat menambah pelarut air, jumlah mol zat terlarut sebelum dan sesudah pengenceran tetap sama.</span></div>
+          </div>
+
+          <div class="materi-exercises">
+            <div class="materi-exercise">
+              <h3>Contoh 1: Pengenceran Stok Lab</h3>
+              <p>Dimas mengambil <b>H₂SO₄ pekat 18 M</b> untuk membuat <b>180 mL H₂SO₄ 0,10 M</b>. Berapa mL asam pekat yang diperlukan?</p>
+              <div class="materi-calculation">
+                <span>M₁ · V₁ = M₂ · V₂</span>
+                <span>18 · V₁ = 0,10 · 180</span>
+                <strong>V₁ = 18 / 18 = 1,0 mL asam pekat + 179 mL aquades</strong>
+              </div>
+            </div>
+            <div class="materi-exercise">
+              <h3>Contoh 2: Stoikiometri Reaksi</h3>
+              <p>Pada <b>H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O</b>, berapa mmol H₂SO₄ yang tepat bereaksi dengan 30 mmol NaOH?</p>
+              <div class="materi-calculation">
+                <span>Rasio koefisien H₂SO₄ : NaOH = 1 : 2</span>
+                <span>n H₂SO₄ = (1 / 2) × 30 mmol</span>
+                <strong>n H₂SO₄ = 15 mmol (Jika V = 5 mL → M = 15/5 = 3,00 M)</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="materi-slide">
+      <article class="materi-slide__panel">
+        <h2 class="materi-slide__heading">Persamaan Ionik Bersih &amp; Kalkulator</h2>
+        <div class="materi-content">
+          <p>Pada reaksi larutan elektrolit, ion-ion yang tidak berubah dari sisi reaktan ke produk disebut <strong>ion spektator</strong>. Menghilangkan ion spektator menghasilkan <strong>Persamaan Ionik Bersih</strong>.</p>
+          <div class="materi-chemical-equation">
+            <span>Pb<sup>2+</sup><sub>(aq)</sub> + 2I<sup>−</sup><sub>(aq)</sub></span>
+            <span class="materi-equation-arrow">→</span>
+            <span>PbI<sub>2(s)</sub> ↓ (kuning)</span>
+          </div>
+
+          <div class="materi-tool-box" data-tool="dilution">
+            <h3>🧪 Kalkulator Pengenceran Larutan (M₁·V₁ = M₂·V₂)</h3>
+            <div class="materi-tool-inputs">
+              <label>Molaritas Stok M₁ (M): <input type="number" step="0.1" data-in="m1" value="18"></label>
+              <label>Molaritas Target M₂ (M): <input type="number" step="0.01" data-in="m2" value="0.10"></label>
+              <label>Volume Total V₂ (mL): <input type="number" step="1" data-in="v2" value="180"></label>
+            </div>
+            <div class="materi-tool-out" data-out="dilution"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </template>
+
+  <!-- ==================== TEMPLATE 3: TITRASI & ASAM-BASA ==================== -->
+  <template id="materi-template-titrasi-asam-basa">
+    <section class="materi-slide">
+      <article class="materi-slide__panel">
+        <p class="materi-kicker">Kasus 1 · Modul 03 · Asam-Basa, Pengendapan &amp; Titrasi</p>
+        <h1 class="materi-slide__title">Asam-Basa, <em>pH</em> &amp; Titrasi Buret</h1>
+        <div class="materi-content">
+          <div class="materi-definition-list">
+            <p><strong>Teori Arrhenius</strong><span>Asam melepas ion <b>H⁺</b> di air (HCl, H₂SO₄); Basa melepas ion <b>OH⁻</b> (NaOH, KOH).</span></p>
+            <p><strong>Brønsted-Lowry</strong><span>Asam adalah <b>donor proton (H⁺)</b>; Basa adalah <b>akseptor proton (H⁺)</b>.</span></p>
+            <p><strong>Skala pH &amp; pOH</strong><span>pH = −log[H⁺], pOH = −log[OH⁻], dan pada 25 °C: <b>pH + pOH = 14</b>.</span></p>
+          </div>
+
+          <div class="materi-table-wrap">
+            <table class="materi-indicator-table">
+              <thead>
+                <tr><th>Indikator / Pereaksi</th><th>Trayek pH / Target Ion</th><th>Perubahan Warna / Endapan</th><th>Peran Forensik</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>Indikator Universal</th><td>pH 1 – 14</td><td>Merah (asam kuat) · Hijau (netral) · Ungu (basa kuat)</td><td>Menentukan sifat keasaman sampel</td></tr>
+                <tr><th>Fenolftalein (PP)</th><td>pH 8,2 – 10,0</td><td>Tak berwarna → Merah muda (pink)</td><td>Penanda titik akhir titrasi asam-basa</td></tr>
+                <tr><th>Metil Jingga (MO)</th><td>pH 3,1 – 4,4</td><td>Merah (asam) → Kuning (basa)</td><td>Titrasi basa lemah oleh asam kuat</td></tr>
+                <tr><th>BaCl₂ (Uji Sulfat)</th><td>Ion SO₄²⁻</td><td>Endapan putih pekat <b>BaSO₄(s)</b></td><td>Membedakan H₂SO₄ vs HCl</td></tr>
+                <tr><th>AgNO₃ (Uji Klorida)</th><td>Ion Cl⁻</td><td>Endapan putih menggumpal <b>AgCl(s)</b></td><td>Mendeteksi pembersih HCl / residu NaClO</td></tr>
+                <tr><th>KI (Uji Timbal)</th><td>Ion Pb²⁺</td><td>Endapan kuning cerah <b>PbI₂(s)</b></td><td>Melacak jejak asam aki timbal-asam</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="materi-slide">
+      <article class="materi-slide__panel">
+        <h2 class="materi-slide__heading">Prinsip &amp; Perhitungan Titrasi Asam-Basa</h2>
+        <div class="materi-content">
+          <div class="materi-titration-flow">
+            <div><strong>1. Titik Ekuivalen</strong><span>Saat mol H⁺ dari asam tepat sama dengan mol OH⁻ dari basa (n H⁺ = n OH⁻).</span></div>
+            <span class="materi-titration-flow__arrow">→</span>
+            <div><strong>2. Titik Akhir</strong><span>Perubahan warna indikator PP dari bening ke merah muda samar yang bertahan.</span></div>
+            <span class="materi-titration-flow__arrow">→</span>
+            <div><strong>3. Hitung Molaritas</strong><span>Gunakan rumus valensi agar asam diprotik (a = 2) tidak keliru dengan monoprotik (a = 1).</span></div>
+          </div>
+
+          <div class="materi-formula materi-titration-formula">
+            <span>a · M<sub>a</sub> · V<sub>a</sub></span>
+            <span class="materi-formula__equals">=</span>
+            <span>b · M<sub>b</sub> · V<sub>b</sub></span>
+          </div>
+
+          <div class="materi-tool-box" data-tool="titration">
+            <h3>⚗️ Kalkulator Titik Ekuivalen Titrasi (Titran NaOH)</h3>
+            <div class="materi-tool-inputs">
+              <label>Jenis Asam:
+                <select data-in="acid">
+                  <option value="h2so4">H₂SO₄ (Diprotik, a = 2)</option>
+                  <option value="hcl">HCl (Monoprotik, a = 1)</option>
+                </select>
+              </label>
+              <label>Ma Asam (M): <input type="number" step="0.05" data-in="ma" value="3.0"></label>
+              <label>Va Sampel (mL): <input type="number" step="0.5" data-in="va" value="5.0"></label>
+              <label>Mb NaOH (M): <input type="number" step="0.1" data-in="mb" value="1.0"></label>
+            </div>
+            <div class="materi-tool-out" data-out="titration"></div>
+          </div>
+
+          <div class="materi-quiz-box" data-quiz="c" data-exp="Karena H₂SO₄ adalah asam diprotik (a = 2), maka 2 · Ma · 5 = 1 · 1 · 30 → Ma = 30 / 10 = 3,00 M." data-hint="Jangan lupa mengalikan Ma dengan valensi a = 2 untuk H₂SO₄!">
+            <h4>📝 Cek Pemahaman Titrasi</h4>
+            <p>5,00 mL sampel H₂SO₄ dititrasi dengan NaOH 1,00 M hingga titik akhir pada 30,0 mL. Berapa molaritas H₂SO₄?</p>
+            <div class="materi-quiz-opts">
+              <button type="button" data-opt="a">6,00 M</button>
+              <button type="button" data-opt="b">1,50 M</button>
+              <button type="button" data-opt="c">3,00 M</button>
+            </div>
+            <div class="materi-quiz-fb" hidden></div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </template>
+
+  <!-- ==================== TEMPLATE 4: REDOKS & BILOKS ==================== -->
+  <template id="materi-template-redoks">
+    <section class="materi-slide">
+      <article class="materi-slide__panel">
+        <p class="materi-kicker">Kasus 2 · Modul 04 · Reaksi Redoks &amp; Bilangan Oksidasi</p>
+        <h1 class="materi-slide__title">Redoks, <em>Biloks</em> &amp; Penyetaraan</h1>
+        <div class="materi-content">
+          <div class="materi-balance">
+            <div>
+              <span class="materi-balance__label">Oksidasi (Melepas Elektron)</span>
+              <strong>Biloks NAIK</strong>
+              <span>Zat yang mengalami oksidasi bertindak sebagai <b>Reduktor</b> (contoh: I⁻ → I₂, biloks −1 → 0).</span>
+            </div>
+            <span class="materi-balance__arrow">⇄</span>
+            <div>
+              <span class="materi-balance__label">Reduksi (Menangkap Elektron)</span>
+              <strong>Biloks TURUN</strong>
+              <span>Zat yang mengalami reduksi bertindak sebagai <b>Oksidator</b> (contoh: ClO⁻ → Cl⁻, biloks +1 → −1).</span>
+            </div>
+          </div>
+
+          <div class="materi-steps">
+            <strong>Aturan Pokok Penentuan Bilangan Oksidasi (Biloks):</strong>
+            <ol>
+              <li>Unsur bebas (Cl₂, O₂, Fe, Zn) memiliki biloks = <b>0</b>.</li>
+              <li>Ion monoatom (Na⁺, Cl⁻, Fe³⁺) memiliki biloks = <b>muatannya</b>.</li>
+              <li>Fluorin (F) selalu <b>−1</b>; Hidrogen (H) umumnya <b>+1</b> (kecuali hidrida logam seperti NaH = −1); Oksigen (O) umumnya <b>−2</b> (kecuali peroksida H₂O₂ = −1, OF₂ = +2).</li>
+              <li>Jumlah biloks dalam senyawa netral = <b>0</b>; dalam ion poliatom (mis. ClO⁻, MnO₄⁻) = <b>muatan ionnya</b>.</li>
+            </ol>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="materi-slide">
+      <article class="materi-slide__panel">
+        <h2 class="materi-slide__heading">Penyetaraan Reaksi &amp; Pola Redoks</h2>
+        <div class="materi-content">
+          <div class="materi-example-strip">
+            <div><strong>1. Kombinasi</strong><span>2Mg + O₂ → 2MgO</span></div>
+            <div><strong>2. Penguraian</strong><span>2KClO₃ → 2KCl + 3O₂</span></div>
+            <div><strong>3. Disproporsionasi</strong><span>2H₂O₂ → 2H₂O + O₂ (satu unsur naik &amp; turun sekaligus)</span></div>
+          </div>
+
+          <div class="materi-chemical-equation">
+            <span>ClO<sup>−</sup> + 2I<sup>−</sup> + H<sub>2</sub>O</span>
+            <span class="materi-equation-arrow">→</span>
+            <span>Cl<sup>−</sup> + I<sub>2</sub> + 2OH<sup>−</sup></span>
+          </div>
+
+          <div class="materi-note">
+            <strong>Kunci Penyetaraan Suasana Basa (Kasus 2):</strong>
+            <p>Pastikan <b>jumlah atom tiap unsur</b> dan <b>total muatan</b> kedua sisi sama persis. Pada persamaan pemutih hipoklorit di atas: sisi kiri muatannya (−1) + 2(−1) = <b>−3</b>, sisi kanan (−1) + 2(−1) = <b>−3</b> ✔. Di laboratorium, I₂ yang terbentuk bereaksi dengan amilum membentuk warna <b>biru-kehitaman</b>.</p>
+          </div>
+
+          <div class="materi-quiz-box" data-quiz="b" data-exp="Dalam ion ClO⁻, O = −2 sehingga Cl + (−2) = −1 → biloks Cl = +1. Saat menjadi Cl⁻, biloksnya turun ke −1 (mengalami reduksi → berperan sebagai Oksidator)." data-hint="Gunakan aturan jumlah biloks ion poliatom = muatan ion (−1).">
+            <h4>📝 Cek Pemahaman Biloks</h4>
+            <p>Pada reaksi pemudaran tinta oleh pemutih NaClO, berapakah biloks atom Cl dalam ion hipoklorit (ClO⁻)?</p>
+            <div class="materi-quiz-opts">
+              <button type="button" data-opt="a">−1</button>
+              <button type="button" data-opt="b">+1</button>
+              <button type="button" data-opt="c">+3</button>
+            </div>
+            <div class="materi-quiz-fb" hidden></div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </template>
+
+  <!-- ==================== TEMPLATE 5: SEL VOLTA ==================== -->
+  <template id="materi-template-sel-volta">
+    <section class="materi-slide">
+      <article class="materi-slide__panel">
+        <p class="materi-kicker">Kasus 2 · Modul 05 · Elektrokimia &amp; Sel Volta</p>
+        <h1 class="materi-slide__title">Sel <em>Volta</em> &amp; Deret Potensial</h1>
+        <div class="materi-content">
+          <p><strong>Sel Volta (Sel Galvani)</strong> mengubah energi kimia dari reaksi redoks spontan menjadi arus listrik. Elektron mengalir melalui kawat luar dari <strong>Anoda</strong> (potensial standar $E^\circ$ lebih kecil) menuju <strong>Katoda</strong> ($E^\circ$ lebih besar).</p>
+
+          <div class="materi-titration-terms">
+            <article><span class="materi-term-letter">A−</span><div><h3>Anoda (Kutub Negatif)</h3><p>Terjadi <b>Oksidasi</b> (logam melepas elektron dan melarut menjadi ion). Ingat: <b>KPAN</b> (Katoda Positif, Anoda Negatif).</p></div></article>
+            <article><span class="materi-term-letter">K+</span><div><h3>Katoda (Kutub Positif)</h3><p>Terjadi <b>Reduksi</b> (ion di larutan menangkap elektron dan mengendap pada elektroda). Ingat: <b>KRAO</b> (Katoda Reduksi, Anoda Oksidasi).</p></div></article>
+            <article><span class="materi-term-letter">🧂</span><div><h3>Jembatan Garam (KNO₃)</h3><p>Menyeimbangkan kelebihan kation di wadah anoda dan kekurangan kation di katoda agar rangkaian tertutup kontinu.</p></div></article>
+            <article><span class="materi-term-letter">⚡</span><div><h3>Notasi Sel Standar</h3><p><code>Zn(s) | Zn²⁺(aq) || Cu²⁺(aq) | Cu(s)</code> — garis tunggal = batas fasa, garis ganda = jembatan garam.</p></div></article>
+          </div>
+
+          <div class="materi-formula">
+            <span>E°<sub>sel</sub> = E°<sub>katoda</sub> − E°<sub>anoda</sub></span>
+          </div>
+          <div class="materi-note">
+            <strong>Deret Volta (Kiri = Reduktor Kuat / Mudah Teroksidasi, Kanan = Oksidator Kuat):</strong>
+            <p class="mono" style="font-size:.86rem">Li – K – Ba – Ca – Na – Mg – Al – Mn – Zn – Cr – Fe – Cd – Co – Ni – Sn – Pb – (H) – Cu – Hg – Ag – Pt – Au</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="materi-slide">
+      <article class="materi-slide__panel">
+        <h2 class="materi-slide__heading">Kalkulator Sel Volta &amp; Spontanitas</h2>
+        <div class="materi-content">
+          <p>Suatu reaksi sel berlangsung <strong>spontan</strong> jika menghasilkan nilai potensial sel positif (<strong>E°sel &gt; 0 V</strong>).</p>
+
+          <div class="materi-tool-box" data-tool="volta">
+            <h3>🔋 Kalkulator Potensial Sel Volta Interaktif</h3>
+            <div class="materi-tool-inputs">
+              <label>Anoda (Oksidasi):
+                <select data-in="anode">
+                  <option value="Mg">Mg (−2,37 V)</option>
+                  <option value="Zn" selected>Zn (−0,76 V)</option>
+                  <option value="Fe">Fe (−0,44 V)</option>
+                  <option value="Ni">Ni (−0,25 V)</option>
+                  <option value="Sn">Sn (−0,14 V)</option>
+                  <option value="Pb">Pb (−0,13 V)</option>
+                  <option value="Cu">Cu (+0,34 V)</option>
+                  <option value="Ag">Ag (+0,80 V)</option>
+                </select>
+              </label>
+              <label>Katoda (Reduksi):
+                <select data-in="cathode">
+                  <option value="Mg">Mg (−2,37 V)</option>
+                  <option value="Zn">Zn (−0,76 V)</option>
+                  <option value="Fe">Fe (−0,44 V)</option>
+                  <option value="Ni">Ni (−0,25 V)</option>
+                  <option value="Sn">Sn (−0,14 V)</option>
+                  <option value="Pb">Pb (−0,13 V)</option>
+                  <option value="Cu" selected>Cu (+0,34 V)</option>
+                  <option value="Ag">Ag (+0,80 V)</option>
+                </select>
+              </label>
+            </div>
+            <div class="materi-tool-out" data-out="volta"></div>
+          </div>
+
+          <div class="materi-quiz-box" data-quiz="a" data-exp="E°sel = E°katoda (Ag = +0,80 V) − E°anoda (Zn = −0,76 V) = +1,56 V. Elektron mengalir dari Zn ke Ag." data-hint="Hitung (+0,80) − (−0,76) dengan cermat.">
+            <h4>📝 Cek Pemahaman Sel Volta</h4>
+            <p>Diketahui E° Zn²⁺/Zn = −0,76 V dan E° Ag⁺/Ag = +0,80 V. Berapa E°sel standar dan arah aliran elektronnya?</p>
+            <div class="materi-quiz-opts">
+              <button type="button" data-opt="a">+1,56 V, dari Zn → Ag</button>
+              <button type="button" data-opt="b">+0,04 V, dari Ag → Zn</button>
+              <button type="button" data-opt="c">+1,56 V, dari Ag → Zn</button>
+            </div>
+            <div class="materi-quiz-fb" hidden></div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </template>
+
+  <!-- ==================== TEMPLATE 6: ELEKTROLISIS & KOROSI ==================== -->
+  <template id="materi-template-elektrolisis-korosi">
+    <section class="materi-slide">
+      <article class="materi-slide__panel">
+        <p class="materi-kicker">Kasus 2 · Modul 06 · Sel Elektrolisis, Hukum Faraday &amp; Korosi</p>
+        <h1 class="materi-slide__title">Sel <em>Elektrolisis</em> &amp; Korosi</h1>
+        <div class="materi-content">
+          <p>Berbeda dari Sel Volta yang menghasilkan listrik secara spontan, <strong>Sel Elektrolisis</strong> menggunakan arus listrik searah (DC) untuk memaksa berlangsungnya reaksi redoks yang tidak spontan.</p>
+          <div class="materi-titration-terms">
+            <article><span class="materi-term-letter">K−</span><div><h3>Katoda (−) → Reduksi</h3><p>Ingat <b>KNAP</b> (Katoda Negatif, Anoda Positif). Kation Gol IA, IIA, Al³⁺, Mn²⁺ dalam larutan air <b>tidak</b> tereduksi — air yang tereduksi: <code>2H₂O + 2e⁻ → H₂ + 2OH⁻</code>.</p></div></article>
+            <article><span class="materi-term-letter">A+</span><div><h3>Anoda (+) → Oksidasi</h3><p>Jika anoda <b>non-inert</b> (selain Pt, Au, C), anoda itu sendiri yang teroksidasi. Jika inert, anion oksi (SO₄²⁻, NO₃⁻) kalah oleh air: <code>2H₂O → 4H⁺ + O₂ + 4e⁻</code>.</p></div></article>
+          </div>
+          <div class="materi-formula">
+            <span>W = (e · i · t) / 96.500</span>
+          </div>
+          <div class="materi-note">
+            <strong>Hukum Faraday I &amp; II:</strong>
+            <p><b>e = Ar / valensi</b> (massa ekuivalen), <b>i</b> = kuat arus (Ampere), <b>t</b> = waktu (detik), dan 1 Faraday = 96.500 Coulomb. Jika dua sel disusun seri (Faraday II): <b>W₁ / W₂ = e₁ / e₂</b>.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="materi-slide">
+      <article class="materi-slide__panel">
+        <h2 class="materi-slide__heading">Korosi Logam &amp; Kalkulator Faraday</h2>
+        <div class="materi-content">
+          <div class="materi-example-strip">
+            <div><strong>Korosi Besi (Karat)</strong><span>Reaksi elektrokimia besi menjadi Fe₂O₃·xH₂O akibat kontak O₂ dan H₂O (dipercepat asam &amp; garam).</span></div>
+            <div><strong>Pelapisan &amp; Galvanisasi</strong><span>Pengecatan, pelapisan oli, atau pelapisan seng (Zn) mencegah kontak langsung besi dengan udara lembap.</span></div>
+            <div><strong>Proteksi Katodik</strong><span>Menghubungkan besi dengan logam E° lebih kecil (mis. Mg) sebagai anoda korban agar besi terlindungi.</span></div>
+          </div>
+
+          <div class="materi-tool-box" data-tool="faraday">
+            <h3>⚡ Kalkulator Hukum Faraday I (Massa Endapan Katoda)</h3>
+            <div class="materi-tool-inputs">
+              <label>Kation Logam:
+                <select data-in="metal">
+                  <option value="Cu">Cu²⁺ (Ar = 63,5; valensi = 2)</option>
+                  <option value="Ag">Ag⁺ (Ar = 108; valensi = 1)</option>
+                  <option value="Zn">Zn²⁺ (Ar = 65; valensi = 2)</option>
+                  <option value="Al">Al³⁺ (Ar = 27; valensi = 3)</option>
+                </select>
+              </label>
+              <label>Arus i (Ampere): <input type="number" step="0.5" data-in="amp" value="10"></label>
+              <label>Waktu t (detik): <input type="number" step="10" data-in="sec" value="965"></label>
+            </div>
+            <div class="materi-tool-out" data-out="faraday"></div>
+          </div>
+
+          <div class="materi-quiz-box" data-quiz="b" data-exp="W = (63,5/2) × (10 × 965) / 96500 = 31,75 × 0,1 = 3,175 gram Cu." data-hint="Hitung e = Ar/2 = 31,75 lalu kalikan i·t/96500 = 0,1 F.">
+            <h4>📝 Cek Pemahaman Hukum Faraday</h4>
+            <p>Larutan CuSO₄ dielektrolisis dengan arus 10 A selama 965 detik (Ar Cu = 63,5). Berapa massa tembaga yang mengendap di katoda?</p>
+            <div class="materi-quiz-opts">
+              <button type="button" data-opt="a">6,35 gram</button>
+              <button type="button" data-opt="b">3,175 gram</button>
+              <button type="button" data-opt="c">1,588 gram</button>
+            </div>
+            <div class="materi-quiz-fb" hidden></div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </template>
+
+  <!-- ==================== TEMPLATE 7: LAJU REAKSI & TUMBUKAN ==================== -->
+  <template id="materi-template-laju-reaksi">
+    <section class="materi-slide">
+      <article class="materi-slide__panel">
+        <p class="materi-kicker">Kasus 3 · Modul 07 · Laju Reaksi &amp; Teori Tumbukan</p>
+        <h1 class="materi-slide__title">Laju <em>Reaksi</em> &amp; Energi Aktivasi</h1>
+        <div class="materi-content">
+          <p><strong>Laju reaksi (v)</strong> menyatakan berkurangnya konsentrasi reaktan atau bertambahnya konsentrasi produk per satuan waktu (M/s). Reaksi hanya berlangsung apabila partikel bertumbukan dengan <strong>energi ≥ Energi Aktivasi (E<sub>a</sub>)</strong> dan <strong>orientasi tepat</strong>.</p>
+
+          <div class="materi-rate-examples">
+            <div><span class="materi-rate-dot materi-rate-dot--fast"></span><strong>Konsentrasi ↑</strong><span>Jumlah partikel per volume bertambah → tumbukan efektif makin sering.</span></div>
+            <div><span class="materi-rate-dot materi-rate-dot--medium"></span><strong>Suhu ↑ &amp; Luas ↑</strong><span>Energi kinetik partikel naik &amp; bidang sentuh serbuk lebih besar dari bongkahan.</span></div>
+            <div><span class="materi-rate-dot materi-rate-dot--slow"></span><strong>Katalis</strong><span>Menyediakan jalur reaksi alternatif dengan <b>Energi Aktivasi (E<sub>a</sub>) lebih rendah</b> tanpa ikut habis.</span></div>
+          </div>
+
+          <div class="materi-energy-visual">
+            <svg viewBox="0 0 600 190" aria-label="Diagram energi aktivasi dengan dan tanpa katalis">
+              <path class="materi-energy-axis" d="M 48 20 V 158 H 560"/>
+              <path class="materi-energy-path materi-energy-path--uncatalyzed" d="M 70 112 Q 245 10 385 135 L 520 135"/>
+              <path class="materi-energy-path materi-energy-path--catalyzed" d="M 70 112 Q 245 64 385 135"/>
+              <text class="materi-energy-axis-label" x="14" y="96" transform="rotate(-90 14 96)">Energi</text>
+              <text class="materi-energy-axis-label" x="255" y="178">Koordinat Reaksi</text>
+              <text class="materi-energy-legend" x="345" y="36">Tanpa Katalis (Ea tinggi)</text>
+              <text class="materi-energy-legend" x="345" y="64">Dengan Katalis (Ea lebih rendah)</text>
+            </svg>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="materi-slide">
+      <article class="materi-slide__panel">
+        <h2 class="materi-slide__heading">Persamaan Laju &amp; Orde Reaksi</h2>
+        <div class="materi-content">
+          <div class="materi-formula">
+            <span>v = k · [A]<sup>x</sup> · [B]<sup>y</sup></span>
+            <span class="materi-formula__separator">·</span>
+            <span>Orde total = x + y</span>
+          </div>
+          <p>Nilai orde reaksi (<strong>x</strong> dan <strong>y</strong>) tidak selalu sama dengan koefisien reaksi; nilainya harus ditentukan dari <b>data percobaan</b> (membandingkan dua percobaan di mana konsentrasi satu zat dibuat tetap).</p>
+
+          <div class="materi-tool-box" data-tool="rate">
+            <h3>⏱️ Kalkulator Persamaan Laju Reaksi (v = k·[A]ˣ·[B]ʸ)</h3>
+            <div class="materi-tool-inputs">
+              <label>Konstanta k: <input type="number" step="0.1" data-in="k" value="0.5"></label>
+              <label>[A] (M): <input type="number" step="0.1" data-in="ca" value="0.2"></label>
+              <label>Orde x: <input type="number" min="0" max="3" data-in="ox" value="2"></label>
+              <label>[B] (M): <input type="number" step="0.1" data-in="cb" value="0.3"></label>
+              <label>Orde y: <input type="number" min="0" max="3" data-in="oy" value="1"></label>
+            </div>
+            <div class="materi-tool-out" data-out="rate"></div>
+          </div>
+
+          <div class="materi-quiz-box" data-quiz="a" data-exp="Katalis menurunkan Energi Aktivasi (Ea) sehingga lebih banyak partikel mampu melampaui puncak energi, namun katalis tidak mengubah ΔH maupun menggeser posisi kesetimbangan." data-hint="Katalis tidak mengubah ΔH dan tidak menggeser posisi kesetimbangan.">
+            <h4>📝 Cek Pemahaman Katalis &amp; Laju</h4>
+            <p>Mengapa penambahan katalis (seperti serbuk Fe pada sintesis amonia) mempercepat reaksi?</p>
+            <div class="materi-quiz-opts">
+              <button type="button" data-opt="a">Menurunkan Energi Aktivasi (Ea)</button>
+              <button type="button" data-opt="b">Menggeser kesetimbangan ke kanan</button>
+              <button type="button" data-opt="c">Menaikkan entalpi reaksi (ΔH)</button>
+            </div>
+            <div class="materi-quiz-fb" hidden></div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </template>
+
+  <!-- ==================== TEMPLATE 8: KESETIMBANGAN ==================== -->
+  <template id="materi-template-kesetimbangan">
+    <section class="materi-slide">
+      <article class="materi-slide__panel">
+        <p class="materi-kicker">Kasus 3 · Modul 08 · Kesetimbangan Kimia &amp; Le Chatelier</p>
+        <h1 class="materi-slide__title">Tetapan <em>K<sub>c</sub>, K<sub>p</sub></em> &amp; Le Chatelier</h1>
+        <div class="materi-content">
+          <p>Pada <strong>kesetimbangan dinamis</strong>, reaksi berlangsung dua arah (reversibel) dengan <b>laju reaksi maju = laju reaksi balik</b> dan konsentrasi zat-zatnya tetap konstan.</p>
+          <div class="materi-stoich-formulas">
+            <div><strong>Kc = [Produk]<sup>koef</sup> / [Reaktan]<sup>koef</sup></strong><span>Hanya fasa <b>gas (g)</b> dan <b>larutan (aq)</b> yang masuk rumus Kc. Fasa <b>padat (s)</b> dan <b>cair murni (l)</b> diabaikan!</span></div>
+            <div><strong>Kp = Kc · (R·T)<sup>Δn</sup></strong><span>Dengan R = 0,082 L·atm/(mol·K), T dalam Kelvin, dan <b>Δn = Σkoef gas produk − Σkoef gas reaktan</b>.</span></div>
+          </div>
+
+          <div class="materi-table-wrap">
+            <table class="materi-indicator-table">
+              <thead>
+                <tr><th>Faktor Gangguan (Asas Le Chatelier)</th><th>Arah Pergeseran Kesetimbangan</th><th>Perubahan Nilai Kc / Kp</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>Konsentrasi Reaktan Ditambah</th><td>Bergeser ke <b>kanan</b> (arah produk)</td><td>Tetap</td></tr>
+                <tr><th>Tekanan Diperbesar (Volume Diperkecil)</th><td>Bergeser ke sisi dengan <b>jumlah mol gas lebih kecil</b></td><td>Tetap</td></tr>
+                <tr><th>Suhu Dinaikkan</th><td>Bergeser ke arah reaksi <b>Endoterm (ΔH &gt; 0)</b></td><td>Berubah!</td></tr>
+                <tr><th>Suhu Diturunkan</th><td>Bergeser ke arah reaksi <b>Eksoterm (ΔH &lt; 0)</b></td><td>Berubah!</td></tr>
+                <tr><th>Penambahan Katalis</th><td><b>Tidak menggeser</b> kesetimbangan (mempercepat laju maju &amp; balik sama rata)</td><td>Tetap</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="materi-slide">
+      <article class="materi-slide__panel">
+        <h2 class="materi-slide__heading">Derajat Disosiasi (α) &amp; Kalkulator</h2>
+        <div class="materi-content">
+          <div class="materi-formula">
+            <span>α = mol bereaksi / mol mula-mula</span>
+          </div>
+          <p>Jika 10 mol zat A dimasukkan ke wadah dan pada saat setimbang tersisa 6 mol (berarti 4 mol bereaksi), maka <b>α = 4 / 10 = 0,40 (40%)</b>.</p>
+
+          <div class="materi-tool-box" data-tool="eq">
+            <h3>⚖️ Kalkulator Derajat Disosiasi (α)</h3>
+            <div class="materi-tool-inputs">
+              <label>Mol Mula-mula: <input type="number" step="0.5" data-in="m0" value="10"></label>
+              <label>Mol Bereaksi: <input type="number" step="0.5" data-in="mr" value="4"></label>
+            </div>
+            <div class="materi-tool-out" data-out="eq"></div>
+          </div>
+
+          <div class="materi-quiz-box" data-quiz="b" data-exp="Pada N₂(g) + 3H₂(g) ⇌ 2NH₃(g), sisi kiri memiliki 4 mol gas dan sisi kanan 2 mol gas. Memperbesar tekanan menggeser kesetimbangan ke mol gas lebih sedikit (kanan)." data-hint="Hitung total koefisien gas kiri (1+3) vs kanan (2).">
+            <h4>📝 Cek Pemahaman Le Chatelier</h4>
+            <p>Untuk reaksi N₂(g) + 3H₂(g) ⇌ 2NH₃(g) (ΔH = −92 kJ), apa yang terjadi bila tekanan sistem diperbesar?</p>
+            <div class="materi-quiz-opts">
+              <button type="button" data-opt="a">Bergeser ke kiri (NH₃ terurai)</button>
+              <button type="button" data-opt="b">Bergeser ke kanan (NH₃ bertambah)</button>
+              <button type="button" data-opt="c">Tidak bergeser sama sekali</button>
+            </div>
+            <div class="materi-quiz-fb" hidden></div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </template>
+
+  <!-- ==================== TEMPLATE 9: SENYAWA KARBON ==================== -->
+  <template id="materi-template-senyawa-karbon">
+    <section class="materi-slide">
+      <article class="materi-slide__panel">
+        <p class="materi-kicker">Kasus 3 · Modul 09 · Hidrokarbon &amp; Gugus Fungsi</p>
+        <h1 class="materi-slide__title">Hidrokarbon &amp; <em>Senyawa Karbon</em></h1>
+        <div class="materi-content">
+          <p>Atom karbon (C, Z=6) memiliki 4 elektron valensi sehingga mampu membentuk 4 ikatan kovalen (tunggal, rangkap dua, maupun rangkap tiga) dan membentuk rantai panjang.</p>
+          <div class="materi-example-strip">
+            <div><strong>Alkana (CₙH₂ₙ₊₂)</strong><span>Ikatan tunggal jenuh C−C. Tidak melunturkan Air Bromin (Br₂) di tempat gelap.</span></div>
+            <div><strong>Alkena (CₙH₂ₙ)</strong><span>Punya ikatan rangkap <b>C=C</b>. Mengalami reaksi <b>Adisi</b> → melunturkan warna cokelat Br₂!</span></div>
+            <div><strong>Alkuna (CₙH₂ₙ₋₂)</strong><span>Punya ikatan rangkap tiga <b>C≡C</b>; juga sangat reaktif mengadisi Br₂.</span></div>
+          </div>
+
+          <div class="materi-table-wrap">
+            <table class="materi-indicator-table">
+              <thead>
+                <tr><th>Golongan Senyawa</th><th>Gugus Fungsi</th><th>Contoh</th><th>Uji Laboratorium Khas</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>Alkohol</th><td><code>−OH</code></td><td>Etanol (C₂H₅OH)</td><td>Bereaksi dengan logam Na melepas gelembung gas H₂</td></tr>
+                <tr><th>Eter</th><td><code>−O−</code></td><td>Dietil eter</td><td>Tidak bereaksi dengan logam Na</td></tr>
+                <tr><th>Aldehid (Alkanal)</th><td><code>−CHO</code></td><td>Etanal</td><td>Positif uji Fehling (endapan merah bata Cu₂O) &amp; Tollens (cermin perak)</td></tr>
+                <tr><th>Keton (Alkanon)</th><td><code>−CO−</code></td><td>Propanon (aseton)</td><td>Negatif uji Fehling dan Tollens</td></tr>
+                <tr><th>Asam Karboksilat</th><td><code>−COOH</code></td><td>Asam asetat</td><td>Bereaksi dengan NaHCO₃ menghasilkan buih gas CO₂; memerahkan lakmus</td></tr>
+                <tr><th>Ester (Alkil alkanoat)</th><td><code>−COO−</code></td><td>Etil asetat</td><td>Beraroma buah manis khas; terbentuk dari esterifikasi alkohol + asam karboksilat</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="materi-slide">
+      <article class="materi-slide__panel">
+        <h2 class="materi-slide__heading">Reaksi Esterifikasi &amp; Uji Forensik</h2>
+        <div class="materi-content">
+          <div class="materi-chemical-equation">
+            <span>CH<sub>3</sub>COOH + C<sub>2</sub>H<sub>5</sub>OH</span>
+            <span class="materi-equation-arrow">⇌</span>
+            <span>CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> (Ester) + H<sub>2</sub>O</span>
+          </div>
+          <div class="materi-note">
+            <strong>Kaitan dengan Kasus 3 (Merah Vermilion):</strong>
+            <p>Pelarut ester aman bagi pernis kanvas dan tidak melunturkan Br₂. Sebaliknya, sampel residu botol gelap melunturkan Air Bromin (Br₂) dari cokelat menjadi bening — membuktikan adanya pelarut ilegal golongan <b>Alkena (sikloheksena, C=C)</b>.</p>
+          </div>
+
+          <div class="materi-quiz-box" data-quiz="a" data-exp="Hanya senyawa dengan ikatan rangkap karbon-karbon (seperti Alkena C=C) yang langsung mengadisi Br₂ sehingga warna cokelat Air Bromin luntur tanpa sinar UV." data-hint="Cari hidrokarbon tak jenuh dengan ikatan rangkap C=C.">
+            <h4>📝 Cek Pemahaman Gugus Fungsi</h4>
+            <p>Cairan organik tak berwarna ditetesi Air Bromin (Br₂) cokelat dan seketika menjadi bening. Kemungkinan besar cairan tersebut mengandung gugus?</p>
+            <div class="materi-quiz-opts">
+              <button type="button" data-opt="a">Ikatan rangkap Alkena (C=C)</button>
+              <button type="button" data-opt="b">Ikatan tunggal Alkana (C−C)</button>
+              <button type="button" data-opt="c">Gugus Ester (−COO−)</button>
+            </div>
+            <div class="materi-quiz-fb" hidden></div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </template>
+
+  <button class="theme-toggle" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false" title="Aktifkan mode gelap">
+    <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path>
+    </svg>
+    <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+    </svg>
+  </button>
+
+  <script src="/static/js/landing.js" defer></script>
+  <script src="/static/js/periodic-table.js" defer></script>
+  <script src="/static/js/materi.js" defer></script>
+</body>
+</html>
