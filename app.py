@@ -4,6 +4,7 @@ from datetime import timedelta
 from dotenv import load_dotenv
 from flask import Flask, jsonify, request, send_from_directory, session
 from pymongo.errors import PyMongoError
+from werkzeug.exceptions import HTTPException
 
 import db
 
@@ -69,6 +70,10 @@ def _handle_pymongo_error(exc):
 
 @app.errorhandler(Exception)
 def _handle_unexpected_error(exc):
+    if isinstance(exc, HTTPException):
+        if request.path.startswith("/api/"):
+            return jsonify({"ok": False, "error": exc.description}), exc.code
+        return exc
     if request.path.startswith("/api/"):
         return jsonify({"ok": False, "error": f"Terjadi kesalahan server: {exc}"}), 500
     raise exc
