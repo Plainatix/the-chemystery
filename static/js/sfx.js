@@ -6,15 +6,17 @@
   let lastTypeAt = 0;
   let bgm = null;
   let bgmStarted = false;
-  let bgmFallbackTimer = null;
-  let bgmFallbackStep = 0;
+
+  try {
+    muted = localStorage.getItem(MUTE_KEY) === '1';
+  } catch (e) {}
 
   function playAmbientStep() {
     if (muted) return;
     const notes = [220.0, 261.63, 329.63, 392.0, 329.63, 293.66, 261.63, 246.94];
     const freq = notes[bgmFallbackStep % notes.length];
     bgmFallbackStep += 1;
-    tone(freq, 1.35, 'sine', 0.018);
+    tone(freq, 1.35, 'sine', 0.032);
   }
 
   function startAmbientFallback() {
@@ -34,7 +36,7 @@
     if (!bgm && typeof Audio !== 'undefined') {
       bgm = new Audio('/audio/leberch-dark-academia-609498.mp3');
       bgm.loop = true;
-      bgm.volume = 0.22;
+      bgm.volume = 0.65;
       bgm.preload = 'auto';
       bgm.addEventListener('error', () => {
         startAmbientFallback();
@@ -50,6 +52,7 @@
       startAmbientFallback();
       return;
     }
+    a.volume = 0.65;
     if (!bgmStarted || a.paused) {
       a.play().then(() => {
         bgmStarted = true;
@@ -58,13 +61,15 @@
     }
   }
 
-  ['pointerdown', 'keydown'].forEach((evt) => {
+  ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((evt) => {
     window.addEventListener(evt, startBgmIfAllowed, { passive: true });
   });
 
-  try {
-    muted = localStorage.getItem(MUTE_KEY) === '1';
-  } catch (e) {}
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startBgmIfAllowed);
+  } else {
+    startBgmIfAllowed();
+  }
 
   function ensureCtx() {
     if (muted) return null;
