@@ -2616,16 +2616,17 @@ body {
       }
 
       .landing-hero {
-        min-height: 320px;
+        min-height: auto;
         flex-direction: column;
         align-items: flex-start;
         justify-content: center;
-        gap: 36px;
-        padding: 32px 24px;
+        gap: 24px;
+        padding: 24px 18px;
       }
 
       .landing-logo {
-        font-size: clamp(2.8rem, 13vw, 4.2rem);
+        font-size: clamp(1.85rem, 9.6vw, 3rem);
+        word-break: break-word;
       }
 
       .landing-hero .eyebrow {
@@ -3363,6 +3364,34 @@ body {
     }
     @media (max-width: 840px) {
       .apk-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ---------- MOBILE ANTI-CLIPPING GUARD ---------- */
+    html, body {
+      overflow-x: hidden;
+    }
+    .landing-main,
+    .landing-hero,
+    .landing-section,
+    .landing-copy,
+    .minilab-beaker-card,
+    .minilab-controls,
+    .landing-case-card,
+    .landing-pillar,
+    .apk-card,
+    .apk-guide {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .landing-faq summary,
+    .apk-steps code {
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 420px) {
+      .landing-brand span { font-size: .78rem; }
+      .nav-link { padding: 5px 7px; font-size: .74rem; }
+      .landing-panel { padding: 18px 14px; }
+      .landing-case-actions { flex-wrap: wrap; }
     }
 
     /* ---------- PUSAT MATERI INTERAKTIF & PRESENTASI ---------- */

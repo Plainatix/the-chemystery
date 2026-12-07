@@ -2036,7 +2036,7 @@ select { min-width: 0; }
   .nav .btn.sm { padding: .24rem .48rem; font-size: .65rem; }
   
   main { padding-block: 8px 30px; }
-  #stage svg { max-height: calc(100vh - 100px); aspect-ratio: 1160 / 450; object-fit: cover; }
+  #stage svg { max-height: calc(100dvh - 110px); aspect-ratio: 1160 / 450; object-fit: cover; }
   
   .dlg {
     padding: 8px 12px;
@@ -2049,9 +2049,9 @@ select { min-width: 0; }
   .choices { max-height: 85px; gap: 4px; }
   .choice { padding: .28rem .5rem; font-size: .78rem; }
   
-  .modal { max-height: 94vh; }
-  .mb { max-height: calc(92vh - 90px); padding: 12px; }
-  .boardwrap { height: min(52vh, 320px); }
+  .modal { max-height: 92dvh; }
+  .mb { max-height: calc(92dvh - 108px); padding: 12px; overflow-y: auto; }
+  .boardwrap { height: min(52dvh, 320px); }
 }
 
 /* =========================================================
@@ -2976,13 +2976,22 @@ select { min-width: 0; }
 
 /* ---------- PENYEMPURNAAN TAMPILAN MOBILE LANDSCAPE (HP & APK) ---------- */
 @media screen and (max-height: 520px) and (orientation: landscape) {
+  .hud-in {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .nav {
+    overflow-x: auto;
+    max-width: 100%;
+    flex-wrap: nowrap;
+  }
   .case-door-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)) !important;
     max-width: none !important;
     gap: 10px;
   }
-  .case-door-card { padding: 12px 10px; }
-  .case-door-visual { height: 165px !important; }
+  .case-door-card { padding: 12px 10px; min-width: 0; }
+  .case-door-visual { height: 155px !important; }
   .case-door-description h3 { font-size: 1rem; }
   .case-door-description p { font-size: .75rem; line-height: 1.4; }
   .menu-actions { gap: 8px; flex-wrap: wrap; justify-content: center; }
@@ -2992,6 +3001,6 @@ select { min-width: 0; }
   .account-panel h1 { font-size: 1.35rem; }
 
   .lb-wrap { overflow-x: auto; }
-  .badge-stats, .badge-cases { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .badge-stats, .badge-cases { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)) !important; }
   .badge-card { padding: 14px 16px; }
 }
